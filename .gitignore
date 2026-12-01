@@ -1,0 +1,10 @@
+dist/
+__pycache__/
+*.pyc
+.DS_Store
+.claude/settings.local.json
+.env
+# outputs if a skill is run from inside this repo
+leads/
+journal.md
+manual-queue.md

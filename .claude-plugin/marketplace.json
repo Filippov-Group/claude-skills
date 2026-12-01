@@ -1,0 +1,26 @@
+{
+  "name": "filippov-group",
+  "owner": {
+    "name": "Filippov Group LLC"
+  },
+  "metadata": {
+    "description": "Claude skills by Filippov Group LLC for companies that sell, implement or run ERP and CRM systems",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "erp-crm-lead-finder",
+      "description": "Find, verify and score companies with a current public need for ERP or CRM implementation, then draft source-grounded outreach in English, French or Russian",
+      "version": "1.0.0",
+      "author": {
+        "name": "Filippov Group LLC"
+      },
+      "license": "MIT",
+      "category": "sales",
+      "keywords": ["erp", "crm", "odoo", "erpnext", "lead-generation", "prospecting", "sales"],
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/erp-crm-lead-finder"]
+    }
+  ]
+}
