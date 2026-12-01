@@ -15,7 +15,7 @@ Each skill does one business job end to end, checks its own output, and stays in
 **Claude Code**
 
 ```
-/plugin marketplace add filippov-group/claude-skills
+/plugin marketplace add Filippov-Group/claude-skills
 /plugin install erp-crm-lead-finder@filippov-group
 ```
 
