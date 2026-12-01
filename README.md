@@ -1,6 +1,6 @@
 # Filippov Group Claude Skills
 
-Claude skills for companies that sell, implement or run ERP and CRM systems. Built and maintained by Filippov Group LLC.
+Claude skills for business systems, CRM and workflow automation, built and maintained by Filippov Group LLC. Every skill works for any company, market and language, and asks for what it needs to know.
 
 Each skill does one business job end to end, checks its own output, and stays inside clear boundaries: it researches and drafts, and nothing goes out without your approval.
 
@@ -8,7 +8,7 @@ Each skill does one business job end to end, checks its own output, and stays in
 
 | Skill | What it does | Version |
 |---|---|---|
-| [erp-crm-lead-finder](skills/erp-crm-lead-finder/SKILL.md) | Finds companies with a current, public need for ERP or CRM work (Odoo, ERPNext, migrations off QuickBooks, Sage or 1C). It checks every lead against the page it came from, scores it, and drafts outreach in English, French or Russian. | 1.0.0 |
+| [erp-crm-lead-finder](skills/erp-crm-lead-finder/SKILL.md) | Finds companies with a current, public need for ERP, CRM or workflow automation work, in any market and language. It asks what you sell and where, checks every lead against the page it came from, scores it, and drafts outreach in the prospect's language. | 1.1.0 |
 
 ## Install
 
@@ -31,7 +31,7 @@ Copy `skills/erp-crm-lead-finder` into `~/.claude/skills/`.
 
 - Every skill follows the [house style](STYLE.md): one job, verified output, plain writing, explicit boundaries.
 - `tools/validate_skills.py` checks structure, metadata, licensing and writing rules on every pull request.
-- Before a change ships, it is benchmarked against the version it replaces.
+- Benchmarks that compare each change with the version it replaces are in development. Until they run, changes ship after these checks and a manual review.
 - When a skill builds on someone else's work, its `CREDITS.md` names that work and includes the original license.
 
 ## Build locally

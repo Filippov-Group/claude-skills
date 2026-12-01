@@ -1,22 +1,22 @@
 ---
 name: erp-crm-lead-finder
-description: Find, verify and score companies that need ERP or CRM implementation right now (Odoo, ERPNext/Frappe, or a move off QuickBooks, Sage, spreadsheets, NetSuite or legacy systems), then draft source-grounded outreach and an optional one-page leave-behind per prospect. Works in English, French and Russian markets. Use this skill whenever the user asks to find clients, leads, prospects or buyers for ERP, CRM, Odoo, ERPNext, implementation, migration or integration services, asks "who needs an ERP now", wants a prospect list, a target list, buying signals, tenders or RFPs for ERP/CRM work, or wants outreach drafted for such prospects, even if they do not say "lead generation".
+description: Find, verify and score companies that need ERP, CRM or workflow automation work right now (Odoo, ERPNext/Frappe, HubSpot and other CRMs, n8n, Make or Zapier automations, or a move off QuickBooks, Sage, spreadsheets, NetSuite or legacy systems), then draft source-grounded outreach and an optional one-page leave-behind per prospect. Works for any market and language, with ready search phrasing in English, French and Russian, and asks the user for anything it needs to know. Use this skill whenever the user asks to find clients, leads, prospects or buyers for ERP, CRM, Odoo, ERPNext, workflow automation, implementation, migration or integration services, asks "who needs an ERP now", wants a prospect list, a target list, buying signals, tenders or RFPs for ERP/CRM work, or wants outreach drafted for such prospects, even if they do not say "lead generation".
 compatibility: Needs web search and page fetch. A browser tool (Claude in Chrome) is strongly recommended for job boards, Reddit and tender portals that block server fetches. Python 3.8+ (standard library only) for scripts/build_report.py.
 license: MIT. Complete terms in LICENSE.txt
 metadata:
   author: Filippov Group LLC
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # ERP/CRM Lead Finder
 
-Turn a service description into a short list of companies that show a **current, public, verifiable** need for ERP or CRM implementation, each tied to a page the user can open, scored, and paired with a draft opener. Research only: this skill never sends messages, fills forms, applies to tenders, or creates accounts.
+Turn a service description into a short list of companies that show a **current, public, verifiable** need for ERP, CRM or workflow automation work, each tied to a page the user can open, scored, and paired with a draft opener. Research only: this skill never sends messages, fills forms, applies to tenders, or creates accounts.
 
 The list is a research hypothesis, not a customer database. Fabrication is the failure mode that kills it: one plausible lead with a dead or mismatched link costs more trust than ten missing leads. **Twelve verified leads beat thirty guessed ones.** If verification leaves fewer than asked for, ship what is verified and say exactly why.
 
 ## Reference files (read when the step says so)
 
-- `references/signal-playbook.md`: the five signal buckets, query phrasings in EN/FR/RU, source map by country, and the noise filters learned in practice. Read before Step 2.
+- `references/signal-playbook.md`: the five signal buckets, query phrasings in EN, FR and RU plus how to build them for any other language, source map by country, and the noise filters learned in practice. Read before Step 2.
 - `references/scoring-and-verification.md`: verification rules, the refute-mode check, the 0 to 100 rubric, stages. Read before Step 3.
 - `references/outreach-rules.md`: opener rules, the optional one-pager, banned phrases, writing rules. Read before Step 6.
 - `references/output-schema.md`: CSV columns, report JSON, file layout. Read before Step 7.
@@ -33,11 +33,21 @@ Accept any input: a website URL, a one-line description, past client examples ("
 - Service and outcome sold (e.g. "Odoo or ERPNext implementation, migration off QuickBooks/Sage, CRM setup, integrations")
 - Platforms the user implements, and platforms that mean "not our deal" (a buyer mid-rollout on SAP S/4, Dynamics 365 or Workday is usually out)
 - Buyer: who feels the pain (ops, finance, owner) and who signs
-- Company size band, industries, geographies, languages (default when unstated: 10 to 250 employees; EN, FR, RU markets)
-- Engagement shapes accepted: full implementation, migration, rescue of a failed rollout, upgrade, integration, support
-- Disqualifiers (always include: ERP/CRM consultancies and partners, staffing agencies and recruiters, software vendors, the user's competitors, companies already listed in earlier runs)
+- Company size band, industries, geographies, and the languages buyers there use
+- Engagement shapes accepted: full implementation, migration, rescue of a failed rollout, upgrade, integration, workflow automation, support
+- Disqualifiers (always include: the user's competitors, meaning implementers and partners selling the same services; software vendors hiring for their own product; recruiters posting for an unnamed client; companies already listed in earlier runs). Agencies, consultancies and staffing firms are valid buyers when the signal concerns their own operations.
 
-Commit to one **primary** ICP and one **adjacent** ICP. Label anything inferred. Ask the user one question only if the answer changes where to search; otherwise state the assumption and proceed.
+**Ask for what you cannot infer.** This skill serves any seller in any market, so it has no default market, company size or language. When neither an ICP file nor the user's message covers them, ask once, in a single message of short numbered questions, for the facts that change where to search:
+
+1. What they sell, and on which platforms
+2. Countries or regions, and the languages buyers there use
+3. Company size band
+4. Industries to favour or avoid
+5. How many leads, and which mode (quick, standard, deep, tenders, rescue)
+
+Skip anything already answered or readable from their website. If the user says "you decide" or does not know, choose a broad assumption for each gap, mark it "assumed" in the brief, and proceed. Never invent what they sell or what they charge. After the run, offer to save the answers as `ICP_MODEL.md` so the next run starts without questions.
+
+Commit to one **primary** ICP and one **adjacent** ICP. Label anything inferred.
 
 **Decompose compound ICPs.** "Distributors in Ontario, 20 to 100 staff, on QuickBooks, hiring ops" is four constraints and one search cannot answer it. Anchor on the most specific searchable constraint (usually the signal, not the firmographic), find companies first, then filter by the rest. Some criteria cannot be sourced publicly (e.g. "uses Sage"); record them as gaps rather than guessing (Step 7).
 
@@ -56,7 +66,7 @@ Stop hunting when you hold roughly twice the requested count in raw candidates, 
 Read `references/scoring-and-verification.md`. Two passes:
 
 1. **Verify.** Open the original page for every candidate. A search snippet, aggregator summary, or memory is not evidence. Confirm the page exists, says what the candidate claims, and carries a date. If server fetch is blocked, verify through the browser or an official API/RSS; note the route. Drop what fails.
-2. **Refute.** For every candidate that survives, try to disprove it: is the company actually a consultancy or recruiter? Has the tender closed or been awarded? Did they already pick a vendor or go live? Is the poster a student or a vendor? Is the signal older than 12 months with nothing newer? A candidate is kept only if a source dated within the last 12 months still supports it. Closed tenders and already-awarded projects move to the **watch list**, not the shortlist.
+2. **Refute.** For every candidate that survives, try to disprove it: is the company actually a competitor selling the same service, or a recruiter posting for someone else? Has the tender closed or been awarded? Did they already pick a vendor or go live? Is the poster a student or a vendor? Is the signal older than 12 months with nothing newer? A candidate is kept only if a source dated within the last 12 months still supports it. Closed tenders and already-awarded projects move to the **watch list**, not the shortlist.
 
 Re-check the top five yourself even when agents verified them.
 
@@ -75,7 +85,7 @@ Separately from the shortlist, keep dated facts that make a conversation timely 
 Read `references/outreach-rules.md`. For each shortlisted prospect:
 
 - Pick the most natural channel already attached to the source (reply in the public thread, the company contact page, the tender's listed contact for questions, the poster's public professional profile).
-- Draft one opener under 90 words in the prospect's language (EN, FR or RU), grounded only in the cited source. Sign it in the user's own style if known.
+- Draft one opener under 90 words in the prospect's language, grounded only in the cited source. Sign it in the user's own style if known.
 - On request, or for the top three in deep mode, build a one-page leave-behind from the prospect's own facts (claim ledger in the reference file).
 - Run the legal check in the reference file for the prospect's country. When the channel needs consent the user may not have (cold email in Canada or Russia, for example), say so in `caution` and prefer the public thread or the company's own contact form.
 

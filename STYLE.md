@@ -5,7 +5,11 @@ Every skill in this repository follows these rules, whether a person or the skil
 ## 1. What a Filippov Group skill is
 
 - **One job, end to end.** A skill finds, drafts, checks or builds something a business user needs. It is not a list of tips.
-- **Built for our market first.** That means small and mid-size companies (10 to 250 staff) that buy or run ERP, CRM and business systems. Our languages are English, French and Russian: a skill that writes for people supports all three.
+- **Universal, and asks for specifics.** A skill works for anyone, in any market and language. It never hardcodes a company, country, company size or language as a default.
+  - When a run depends on something only the user knows (what they sell, where, to whom, in which language), the skill reads it from a profile file such as `ICP_MODEL.md`. If there is none, it asks once, in one short message of numbered questions, and then offers to save the answers.
+  - If the user says "you decide", the skill states its assumptions and proceeds.
+- **Chosen for our market.** An internal market profile decides which skills get built first and supplies the test scenarios. Its content is never copied into a skill's instructions.
+- **Languages.** A skill that writes for people ships ready examples in English, French and Russian, and works in any other language the user needs.
 - **Research and drafting by default.** A skill never sends, posts, buys, signs up, applies or deletes anything without the user's explicit approval in the conversation.
 
 ## 2. Folder layout
@@ -48,7 +52,7 @@ The description decides when the skill runs, so treat it as the most important t
 - End with a **Boundaries** section listing what the skill never does.
 - No em dashes or en dashes. Use commas, colons and full stops.
 - No hype words: powerful, seamless, leverage, robust, cutting-edge, unlock.
-- When the skill writes to the user's clients, give examples in English, French and Russian.
+- When the skill writes to the user's clients, give examples in each language the skill supports.
 
 ## 5. Output standards
 
@@ -56,6 +60,7 @@ The description decides when the skill runs, so treat it as the most important t
 - Every claim about a third party links to the page it came from. A search snippet is not a source.
 - Scripts validate before they render, and refuse bad data rather than quietly fixing it.
 - HTML output is one self-contained file that works in light and dark mode and prints cleanly, with the footer line "Built with `<skill-name>` by Filippov Group".
+- HTML output uses the Filippov Group palette, which is monochrome like filippov.group. Dark: background `#08090a`, panels `#0e1012`, text `#f2f3f4`, muted `#8b9199`, faint `#5b616a`, hairlines `rgba(255,255,255,.08)`. Light: the same greys inverted. Font: Inter, falling back to the system sans-serif. Corners: 14px. Colour is used only to carry meaning (good, caution).
 
 ## 6. Safety
 
@@ -65,11 +70,14 @@ The description decides when the skill runs, so treat it as the most important t
 - Any link built from scraped data must be `http` or `https`. Scripts refuse every other scheme.
 - Outreach drafts follow the anti-spam and privacy law of the recipient's country: CASL in Canada, GDPR, ePrivacy and PECR in the EU and UK, 38-FZ and 152-FZ in Russia, and CAN-SPAM in the US. Wherever a skill drafts outreach, it says so.
 
+- Anything a skill writes for publication follows the company's Public Evidence Standard (FG-POL-001): no invented results, testimonials, ratings or client names, and every demonstration is labelled as one.
+
 ## 7. Sources and credit
 
 - Build on public skills only when their license allows it: MIT, Apache-2.0, BSD or CC-BY. **No license means no use.**
 - `CREDITS.md` lists, for each source: what was taken, the repository URL, the copyright holder, and the full license notice.
 - Credit ideas, structure and wording alike. Never present another person's work as ours.
+- When a source was reviewed but nothing from it was used, list it under "Reviewed, not used" with the reason. That records that it was checked.
 
 ## 8. Versions and the quality gate
 

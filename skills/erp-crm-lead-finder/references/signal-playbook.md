@@ -1,10 +1,10 @@
 # Signal playbook
 
-How to find companies with a live ERP/CRM need. Adapt queries to the buyer's own words: an owner says "our spreadsheets are a mess", not "we need an ERP".
+How to find companies with a live ERP, CRM or workflow automation need, in any market. Adapt queries to the buyer's own words: an owner says "our spreadsheets are a mess", not "we need an ERP".
 
 ## Contents
 1. The five buckets
-2. Query phrasings (EN, FR, RU)
+2. Query phrasings (EN, FR, RU, and any other language)
 3. Source map by market
 4. Noise filters (learned the hard way)
 
@@ -29,23 +29,31 @@ Combine with platform, industry and geography from the brief. Run each as its ow
 - Pain: "outgrown QuickBooks", "our inventory spreadsheet", "double entry between Shopify and", "no visibility on stock"
 - Workaround: "we use Excel to track orders", "Zapier glued together", "manual reconciliation every month"
 - Switching: "migrating from NetSuite", "Salesforce too expensive small team", "our Odoo partner disappeared", "ERP implementation failed", "alternative to Dynamics GP"
-- Timing: job titles "ERP administrator", "Odoo administrator", "ERP coordinator", "operations systems manager" at companies under 250 staff; "Dynamics GP end of support"; "new ERP system" inside job descriptions
+- Timing: job titles "ERP administrator", "Odoo administrator", "ERP coordinator", "operations systems manager" at companies inside the brief's size band; "Dynamics GP end of support"; "new ERP system" inside job descriptions
+- CRM and automation: "leads falling through the cracks", "nobody follows up on our leads", "copying data from our CRM into", "Zapier keeps breaking", "client onboarding is all manual", "HubSpot too expensive for a small agency"; "operations manager" or "RevOps" postings whose description mentions CRM cleanup or automation
 
 **French**
 - Demande: "cherche intégrateur Odoo", "appel d'offres PGI", "progiciel de gestion intégré implantation", "recherche partenaire ERP", "appel d'offres CRM"
 - Douleur: "on gère tout sur Excel", "double saisie", "pas de visibilité sur les stocks", "on a dépassé QuickBooks"
 - Changement: "migration vers Odoo", "remplacer notre ERP", "projet ERP échoué"
 - Moment: "coordonnateur ERP", "nouvel ERP" dans une offre d'emploi, aides publiques à l'implantation d'un ERP (Québec: programme ESSOR, vérifier qu'il est toujours ouvert)
+- CRM et automatisation: "on perd des leads", "relances clients à la main", "ressaisie entre le CRM et", "automatiser l'onboarding client"
 
 **Russian**
 - Спрос: "ищем внедренца Odoo", "тендер внедрение ERP", "нужен интегратор CRM", "альтернатива 1С внедрение"
 - Боль: "всё ведём в Excel", "двойной ввод данных", "1С не справляется", "учёт склада вручную"
 - Переход: "переход с 1С на Odoo", "миграция с 1С", "замена Битрикс24", "внедрение провалилось"
 - Момент: вакансии "администратор ERP", "специалист по внедрению ERP" в небольших компаниях; новые филиалы, сделки
+- CRM и автоматизация: "заявки теряются", "ручной перенос данных из CRM", "настроить автоматизацию в amoCRM", "Битрикс24 не справляется"
+
+**Any other language**
+Do not translate the English queries word for word. Work out how an owner in that market describes the problem, use the local names of the accounting and ERP systems small firms there outgrow, and search in that language. If you do not know the local phrasing or systems, ask the user, or research them first and say which you used.
 
 ## 3. Source map by market
 
 Prefer the live page over snippets. Many of these block server fetches: use the browser, one page at a time.
+
+The lists below are starting points, not limits. For a market not listed, first find that country's public procurement portal, its main job boards and the forums where owners talk business, verify each one, and record them in `journal.md`.
 
 **Tenders (explicit demand, dated, public)**
 - Canada: CanadaBuys, SEAO (Québec), municipal bidsandtenders.ca portals; MERX needs login (manual queue)
@@ -76,7 +84,8 @@ Public buyers lean to large vendors. Small municipalities, school boards, transi
 ## 4. Noise filters
 
 Drop on sight:
-- ERP/CRM consultancies, integrators, Odoo/Frappe partners; staffing agencies and recruiters posting for an unnamed client
+- Competitors: implementers, integrators and platform partners selling the same services as the user
+- Recruiters posting for an unnamed client (a staffing agency describing its own operations is a valid lead)
 - Software vendors hiring for their own product
 - Large enterprises mid-program on SAP, Dynamics 365, Oracle, Workday, Infor or Epicor (job boards are full of these)
 - Generic project manager roles with no ERP line in the description

@@ -7,7 +7,7 @@ Qualify only from the original page, opened and read in this run. Record per sig
 Treat each surviving candidate as probably wrong and try to disprove it. Keep it only if evidence dated within the last 12 months still supports it.
 
 Checks, in order:
-1. Who is this company? Open its own site. Is it an end user, or a consultancy, recruiter, vendor or competitor?
+1. Who is this company? Open its own site. Is it a buyer, or a competitor selling the same services as the user, a recruiter posting for someone else, or a software vendor? An agency or consultancy describing its own operations is a buyer.
 2. Is the signal still live? Job still open, tender not closed or awarded, thread not resolved with a vendor already chosen, no later announcement of a go-live with another partner.
 3. Is the platform path open? Already committed to SAP, D365, Workday or similar mid-rollout means out (unless mode is rescue and the signal says the rollout failed).
 4. Is the size plausible for the brief? Use the company's own site, LinkedIn company page, or registry; record the source.

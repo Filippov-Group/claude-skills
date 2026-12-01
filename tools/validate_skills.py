@@ -26,6 +26,7 @@ SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+$")
 DASHES = re.compile("[–—]")
 HYPE = re.compile(r"\b(powerful|seamless(ly)?|leverag(e|es|ing)|robust|cutting-edge|unlock(s|ing)?)\b", re.I)
 PATH_REF = re.compile(r"\b(?:references|scripts|assets)/[\w./-]+")
+COMPANY = re.compile(r"filippov", re.I)
 FORBIDDEN_FILES = ("README.md", "CHANGELOG.md", "INSTALL.md", "INSTALLATION_GUIDE.md")
 
 
@@ -151,6 +152,15 @@ def check_skill(d, market):
             h = HYPE.search(line)
             if h:
                 warnings.append(f"{where}: hype word {h.group(0)!r}")
+
+    # Skills are universal (STYLE.md section 1): the company belongs in metadata, LICENSE.txt and CREDITS.md only.
+    instructions = {f"{rel}/SKILL.md": text[text.find("\n---", 4) + 4:]}
+    for md in sorted(d.rglob("*.md")):
+        if md.name not in ("SKILL.md", "CREDITS.md"):
+            instructions[md.relative_to(ROOT).as_posix()] = md.read_text(encoding="utf-8")
+    for where, body in instructions.items():
+        if COMPANY.search(body):
+            errors.append(f"{where}: names the company; skills are universal, so keep it to metadata, LICENSE.txt and CREDITS.md")
 
     with tempfile.TemporaryDirectory() as tmp:
         for py in sorted(d.rglob("*.py")):
