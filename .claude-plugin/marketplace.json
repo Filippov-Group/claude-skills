@@ -5,13 +5,13 @@
   },
   "metadata": {
     "description": "Claude skills by Filippov Group LLC for business systems, CRM and workflow automation",
-    "version": "1.1.0"
+    "version": "1.2.0"
   },
   "plugins": [
     {
       "name": "erp-crm-lead-finder",
       "description": "Find, verify and score companies with a current public need for ERP, CRM or workflow automation work, in any market and language, then draft source-grounded outreach",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "author": {
         "name": "Filippov Group LLC"
       },

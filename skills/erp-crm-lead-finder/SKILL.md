@@ -5,7 +5,7 @@ compatibility: Needs web search and page fetch. A browser tool (Claude in Chrome
 license: MIT. Complete terms in LICENSE.txt
 metadata:
   author: Filippov Group LLC
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # ERP/CRM Lead Finder
@@ -16,10 +16,10 @@ The list is a research hypothesis, not a customer database. Fabrication is the f
 
 ## Reference files (read when the step says so)
 
-- `references/signal-playbook.md`: the five signal buckets, query phrasings in EN, FR and RU plus how to build them for any other language, source map by country, and the noise filters learned in practice. Read before Step 2.
+- `references/signal-playbook.md`: where buyers of each company size show their need, the source order and what to do when a source blocks, the five signal buckets, query phrasings in EN, FR and RU plus how to build them for any other language, the source map by market, size evidence, and the noise filters learned in practice. Read before Step 2.
 - `references/scoring-and-verification.md`: verification rules, the refute-mode check, the 0 to 100 rubric, stages. Read before Step 3.
 - `references/outreach-rules.md`: opener rules, the optional one-pager, banned phrases, writing rules. Read before Step 6.
-- `references/output-schema.md`: CSV columns, report JSON, file layout. Read before Step 7.
+- `references/output-schema.md`: CSV columns, the candidates format that source skills share, file layout. Read before Step 2 (candidates) and Step 7.
 - `assets/ICP_MODEL.template.md`: template the user can save as `ICP_MODEL.md`.
 
 ## Step 0: load context
@@ -51,24 +51,29 @@ Commit to one **primary** ICP and one **adjacent** ICP. Label anything inferred.
 
 **Decompose compound ICPs.** "Distributors in Ontario, 20 to 100 staff, on QuickBooks, hiring ops" is four constraints and one search cannot answer it. Anchor on the most specific searchable constraint (usually the signal, not the firmographic), find companies first, then filter by the rest. Some criteria cannot be sourced publicly (e.g. "uses Sage"); record them as gaps rather than guessing (Step 7).
 
-## Step 2: hunt signals across five buckets
+## Step 2: plan the hunt, then hunt signals across five buckets
 
-Run the five buckets from the playbook: **explicit demand, pain, workaround, switching, timing**. When subagents exist, run one bucket per agent with the brief attached; otherwise work them in order. Each candidate comes back with: company, source URL, source type, visible date, and a one-line paraphrase of what the page says. An agent may not return a URL it did not open.
+Read `references/signal-playbook.md` and `references/output-schema.md`. **A hunt that ends because one site blocked finds nothing.** A run that spends itself on job boards and closed tenders returns zero leads while forums, reviews and open tenders go unread.
 
-Spread across source types (forums, job posts, tenders, review sites, public company news, partner case studies, GitHub/Frappe/Odoo forums). A list sourced from one site is fragile.
-
-Pace requests like a person. Do not bulk-fetch job boards or search pages from inside a page with scripts: it trips rate limiting and loses the session. Open pages one at a time, read them, move on. Sites that need a login, a CAPTCHA or accepting terms go to `manual-queue.md` with the exact search to run; never bypass them.
-
-Stop hunting when you hold roughly twice the requested count in raw candidates, or when every bucket has been worked. Track progress in `journal.md`.
+1. **Plan by company size.** Look up where buyers of the brief's size band show their need (playbook section 1) and put those sources first. Small companies rarely issue tenders or post "ERP manager" jobs; their owners describe the problem in forums, in reviews of the tools they outgrow, and in job posts for office, admin and operations roles.
+2. **Order the sources.** Start with sources that open without signing in and rarely block: official procurement portals, public forum and community pages, review sites, the company's own careers and news pages, news search. Job boards and professional networks come last, because they often block automated reading or need a login.
+3. **Use the suite's source skills when installed.** Each of these hunts one kind of signal in more depth: forum-lead-signals, switching-lead-signals, job-post-lead-signals, tender-lead-signals, company-event-lead-signals. When one is available, hand it the brief for its source and merge the candidates file it writes (format in the output schema). Otherwise work that source from the playbook yourself.
+4. **Run the five buckets: explicit demand, pain, workaround, switching, timing.** When subagents exist, run one bucket per agent with the brief attached; otherwise work them in order. Each candidate comes back in the candidates format: company, source URL, source type, visible date, a one-line paraphrase, and whether the page was opened. An agent may not return a URL it did not open as opened.
+5. **When a source blocks, move on.** Pace requests like a person and open pages one at a time; never bulk-fetch job boards or search pages with scripts. A site that needs a login, a CAPTCHA or accepting terms goes to `manual-queue.md` with the exact search to run; never bypass it. Then continue with the next source in the same bucket. For a job post seen on a board, look for the same posting on the company's own careers page.
+6. **Cover every bucket before stopping.** Stop when you hold roughly twice the requested count in raw candidates, or when every bucket has been tried in at least two different source types. A bucket you could not cover gets one line in `journal.md` saying why. Track queries, sources and counts per bucket in `journal.md`.
 
 ## Step 3: verify, then try to refute
 
 Read `references/scoring-and-verification.md`. Two passes:
 
+Before either pass, apply the noise filters (playbook section 7) to every candidate, including those headed for the manual queue or the watch list. A company running a system the user does not work with and showing no sign of leaving it or a buyer clearly outside the size band goes into no file at all. **The manual queue is for promising leads a human must open, not for everything that was seen.**
+
 1. **Verify.** Open the original page for every candidate. A search snippet, aggregator summary, or memory is not evidence. Confirm the page exists, says what the candidate claims, and carries a date. If server fetch is blocked, verify through the browser or an official API/RSS; note the route. Drop what fails.
 2. **Refute.** For every candidate that survives, try to disprove it: is the company actually a competitor selling the same service, or a recruiter posting for someone else? Has the tender closed or been awarded? Did they already pick a vendor or go live? Is the poster a student or a vendor? Is the signal older than 12 months with nothing newer? A candidate is kept only if a source dated within the last 12 months still supports it. Closed tenders and already-awarded projects move to the **watch list**, not the shortlist.
 
 Re-check the top five yourself even when agents verified them.
+
+Size: when headcount is not published, look for size evidence (playbook section 6) and record what you found and where. Unknown size is not a reason to drop a lead with a strong signal: keep it, and list size in `unsourced`. A size clearly outside the band is a reason to drop it.
 
 ## Step 4: score and stage
 
@@ -97,15 +102,15 @@ Read `references/output-schema.md`. Write:
 
 - `leads/leads-YYYY-MM-DD.csv`: one row per lead, including `evidence_url`, `evidence_checked` (always `no`; only a human sets it to `yes`), and `unsourced` (ICP criteria you could not verify for that row).
 - `leads/watch-list-YYYY-MM-DD.csv`
-- `leads/icp-gaps-YYYY-MM-DD.md`: criteria you could not source for most leads, and what to change about the targeting.
+- `leads/icp-gaps-YYYY-MM-DD.md`: criteria you could not source for most leads, which buckets and source types were covered, and what to change about the targeting. The next-run plan stays inside the ICP. If a wider ICP (bigger companies, other regions, other platforms) would help, offer it as a separate option and say that it changes the ICP.
 - `leads/report-YYYY-MM-DD.html`: run `python3 <skill-dir>/scripts/build_report.py leads/leads-YYYY-MM-DD.csv --watch leads/watch-list-YYYY-MM-DD.csv --out leads/report-YYYY-MM-DD.html`. The script refuses rows without an http(s) evidence URL, scores out of range, or `evidence_checked=yes`; fix the data, do not bypass it.
-- `manual-queue.md`: sources a human must open, with the exact query.
+- `manual-queue.md`: candidates that passed the noise filters but could not be opened, and sources that blocked, each with the exact search or URL.
 
 Append to existing CSVs; never overwrite. In claude.ai, put the files in the outputs folder and present them.
 
 ## Step 8: report to the user
 
-In this order, short: the number verified vs requested (and why, if fewer); the single strongest lead and its signal; the file paths; what is in the manual queue; one suggestion to widen or narrow the next run. Do not narrate the search process.
+In this order, short: the number verified vs requested (and why, if fewer); the single strongest lead and its signal; the file paths; what is in the manual queue; one suggestion to widen or narrow the next run. If nothing was verified, say which buckets and source types were covered and which were not, and name the one change most likely to find leads next time. Do not narrate the search process.
 
 ## Modes
 
