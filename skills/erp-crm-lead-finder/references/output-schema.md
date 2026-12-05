@@ -9,6 +9,8 @@ leads/
   report-YYYY-MM-DD.html
   one-pagers/<company-slug>-page.html, <company-slug>-email.txt   (optional)
   candidates-YYYY-MM-DD-<source-skill>.csv   (written by the suite's source skills, when used)
+  accounts-YYYY-MM-DD.csv, people-YYYY-MM-DD.csv, partners-YYYY-MM-DD.csv   (written by lead-account-research, when used)
+  pack-YYYY-MM-DD/   (written by lead-report-pack, when used)
 journal.md        queries run, sources with dates, decisions, counts per bucket and source type
 manual-queue.md   promising candidates and sources needing a human, with the exact search to run
 ```

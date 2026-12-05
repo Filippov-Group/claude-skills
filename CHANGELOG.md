@@ -10,6 +10,7 @@ Search fix after a real run for companies of 5 to 50 staff returned zero verifie
 - Noise filters run before anything enters any file, including the manual queue and the watch list. New filters: a system the user does not work with and no sign of leaving it, and buyers outside the size band.
 - Coordinator for the lead-finding suite: when source skills that share the new candidates format are installed (forum, switching, job post, tender and company event signals), the skill merges their files and verifies every candidate itself.
 - Zero-lead runs now report which buckets and source types were covered and the one change most likely to help.
+- Account check before outreach: the company's current tools and the agency credited for its site, noted in `caution`. With the suite's lead-account-research skill installed, its suggested angle and people file feed the opener and channel; with lead-report-pack installed, the run's files become a client-ready pack.
 - Written by hand from the real run and not benchmarked: the benchmark has no web access, so it cannot test searching.
 
 ## erp-crm-lead-finder 1.1.0 (2026-12-01)

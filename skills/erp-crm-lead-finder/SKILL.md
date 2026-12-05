@@ -81,6 +81,8 @@ Score each survivor 0 to 5 on pain, fit, timing, reachability, evidence, and com
 
 Never state or imply that a prospect is interested, has consented, or will buy. Label them "potential client based on public signals."
 
+**Account check.** Before drafting outreach, check each shortlisted company's current setup and existing relationships. When the suite's lead-account-research skill is installed, run it on the shortlist and use its accounts and people files: its suggested angle (integrate, replace, partner first, or step back) shapes the opener, and the candidates it finds through partner and agency client lists go back through Step 3. Without it, at least open the company's website and note in `caution` the booking, CRM or business tools it links to and the agency credited for the site. A competitor already in the account lowers fit; say so.
+
 ## Step 5: build the watch list
 
 Separately from the shortlist, keep dated facts that make a conversation timely later: a tender closed but not yet awarded, a company that announced an ERP go-live (post-go-live support), a support end date on their current system (e.g. Dynamics GP), an acquisition or new site, a funding round. Fact, not forecast: "RFP closed 21 Oct 2026, award not published" is a fact; "likely to struggle" is not.
@@ -89,7 +91,7 @@ Separately from the shortlist, keep dated facts that make a conversation timely 
 
 Read `references/outreach-rules.md`. For each shortlisted prospect:
 
-- Pick the most natural channel already attached to the source (reply in the public thread, the company contact page, the tender's listed contact for questions, the poster's public professional profile).
+- Pick the most natural channel already attached to the source (reply in the public thread, the company contact page, the tender's listed contact for questions, the poster's public professional profile), or a person and route from the people file when lead-account-research ran. Respect its email status: a pattern-guess email is never a cold-email route.
 - Draft one opener under 90 words in the prospect's language, grounded only in the cited source. Sign it in the user's own style if known.
 - On request, or for the top three in deep mode, build a one-page leave-behind from the prospect's own facts (claim ledger in the reference file).
 - Run the legal check in the reference file for the prospect's country. When the channel needs consent the user may not have (cold email in Canada or Russia, for example), say so in `caution` and prefer the public thread or the company's own contact form.
@@ -105,6 +107,8 @@ Read `references/output-schema.md`. Write:
 - `leads/icp-gaps-YYYY-MM-DD.md`: criteria you could not source for most leads, which buckets and source types were covered, and what to change about the targeting. The next-run plan stays inside the ICP. If a wider ICP (bigger companies, other regions, other platforms) would help, offer it as a separate option and say that it changes the ICP.
 - `leads/report-YYYY-MM-DD.html`: run `python3 <skill-dir>/scripts/build_report.py leads/leads-YYYY-MM-DD.csv --watch leads/watch-list-YYYY-MM-DD.csv --out leads/report-YYYY-MM-DD.html`. The script refuses rows without an http(s) evidence URL, scores out of range, or `evidence_checked=yes`; fix the data, do not bypass it.
 - `manual-queue.md`: candidates that passed the noise filters but could not be opened, and sources that blocked, each with the exact search or URL.
+
+When the suite's lead-report-pack skill is installed, hand it these files for the client-ready pack: a one-page summary, account briefs, a workbook and CRM import files.
 
 Append to existing CSVs; never overwrite. In claude.ai, put the files in the outputs folder and present them.
 
