@@ -19,6 +19,12 @@ Geographies and languages: [Canada (EN/FR), US, UK, France, Belgium, Russian-spe
 - Mid-rollout on SAP, Dynamics 365, Workday
 - [already clients or already contacted]
 
+## My relationships (optional, for warm intros)
+Clients I can name as references: [company, what we did, industry]
+Partners and referral sources: [agencies, IT providers, accountants, law firms, investors, vendors]
+Memberships: [associations, chambers, buying groups, communities]
+Suppliers and customers I share with others: [names]
+
 ## My outreach voice
 Greeting: [Hi Name,]
 Sign-off: [Best, Name]
