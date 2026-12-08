@@ -51,12 +51,12 @@ company,company_url,country_region,signal_bucket,signal,source_type,source_url,s
 ```
 - `signal_bucket`: one of demand, pain, workaround, switching, timing
 - `signal`: one line in your own words
-- `signal_date`: YYYY-MM-DD as shown on the page; blank when the page shows none
+- `signal_date`: YYYY-MM-DD as shown on the page. When the page shows only a relative age ("3 weeks ago"), count back from the date the page was read and write "approximate date" in `doubts`. Blank only when the page shows no date or age at all.
 - `opened`: yes (the page was opened and read), snippet (seen only in a search result) or blocked (the page could not be opened)
 - `size_evidence`: headcount and where it was seen, or "unknown"
 - `found_by`: the skill or step that found it
 
-Merging: read every candidates file for the run date, drop duplicates by company (keep every evidence row), and send all of them through Step 3. A row with `opened` = snippet or blocked is never a verified lead until the page is opened.
+Merging: read every candidates file for the run date, drop duplicates by company (keep every evidence row), and send all of them through Step 3. Posts by the same username on different sites may be merged as probably the same poster, marked so in `doubts`; never use that to find out who the poster is. A company recorded as "unnamed: <description>" stays unnamed unless a public page names it. A row with `opened` = snippet or blocked is never a verified lead until the page is opened.
 
 ## manual-queue file
 ```

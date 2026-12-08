@@ -11,6 +11,7 @@ Search fix after a real run for companies of 5 to 50 staff returned zero verifie
 - Coordinator for the lead-finding suite: when source skills that share the new candidates format are installed (forum, switching, job post, tender and company event signals), the skill merges their files and verifies every candidate itself.
 - Zero-lead runs now report which buckets and source types were covered and the one change most likely to help.
 - Account check before outreach: the company's current tools, the agency credited for its site, and the ties it names publicly (parent company, owners or investors, franchise, partners, key clients, suppliers or buying group, advisers, associations and awards), noted in `caution`; legal or financial red flags stay out of outreach; plus intro paths from the user's own relationships when `ICP_MODEL.md` lists them (new optional template section). With the suite's lead-account-research skill installed, its suggested angle and people file feed the opener and channel; with lead-report-pack installed, the run's files become a client-ready pack.
+- Candidates format: relative ages become approximate dates marked in `doubts`; the same username on two sites may be merged as probably the same poster, never used to identify them.
 - Written by hand from the real run and not benchmarked: the benchmark has no web access, so it cannot test searching.
 
 ## erp-crm-lead-finder 1.1.0 (2026-12-01)
